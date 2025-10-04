@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Labrador Retriever — Dog Guide</title>
+  <meta name="description" content="A friendly one‑page website about dogs with a deep‑dive on Labrador Retrievers: temperament, care, training, health, and adoption tips." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0b1220; --panel:#0f172a; --text:#e5e7eb; --muted:#94a3b8;
+      --brand:#16a34a; --brand-2:#22d3ee; --ring:rgba(34,211,238,.35);
+      --card:#0b1220; --stroke:color-mix(in oklab, var(--muted) 16%, transparent);
+      --shadow:0 8px 32px rgba(2,6,23,.35);
+    }
+    [data-theme="light"]{
+      --bg:#f8fafc; --panel:#ffffff; --text:#0f172a; --muted:#475569;
+      --brand:#16a34a; --brand-2:#0891b2; --ring:rgba(34,211,238,.25);
+      --card:#ffffff; --stroke:color-mix(in oklab, var(--muted) 20%, transparent);
+      --shadow:0 8px 24px rgba(2,6,23,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0; font-family:Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial; color:var(--text); background:var(--bg)}
+    a{color:inherit; text-decoration:none}
+    img{max-width:100%; display:block}
+    .container{max-width:1100px; margin-inline:auto; padding:0 20px}
+    .btn{display:inline-flex; align-items:center; gap:.6rem; background:linear-gradient(135deg,var(--brand),var(--brand-2)); color:#fff; border:none; padding:.9rem 1.1rem; border-radius:14px; font-weight:700; cursor:pointer; box-shadow:var(--shadow); transition:transform .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.outline{background:transparent; border:1px solid color-mix(in oklab, var(--brand) 40%, transparent); color:var(--text)}
+
+    header{position:sticky; top:0; z-index:50; background:color-mix(in oklab, var(--bg) 88%, transparent); backdrop-filter:saturate(140%) blur(8px); border-bottom:1px solid var(--stroke)}
+    .nav{display:flex; align-items:center; justify-content:space-between; padding:14px 0}
+    nav ul{display:flex; list-style:none; gap:10px; margin:0; padding:0}
+    nav a{padding:.55rem .75rem; color:var(--muted); border-radius:10px}
+    nav a:hover{background:color-mix(in oklab, var(--brand) 18%, transparent); color:var(--text)}
+    .brand{display:flex; align-items:center; gap:.6rem; font-weight:800}
+    .logo{width:28px; height:28px; border-radius:8px; background:conic-gradient(from 180deg, var(--brand), var(--brand-2), var(--brand)); box-shadow:inset 0 0 28px #fff2}
+
+    .hero{padding:84px 0 56px; background:
+      radial-gradient(900px 500px at 70% -10%, color-mix(in oklab, var(--brand) 16%, transparent), transparent 60%),
+      radial-gradient(900px 500px at 0% 0%, color-mix(in oklab, var(--brand-2) 14%, transparent), transparent 55%)}
+    .hero .grid{display:grid; grid-template-columns:1.05fr .95fr; gap:40px; align-items:center}
+    .kicker{display:inline-block; padding:.35rem .65rem; border:1px solid var(--stroke); border-radius:999px; color:var(--muted); font-size:.8rem}
+    .title{font-size:clamp(2rem,5vw,3.2rem); line-height:1.08; margin:.8rem 0}
+    .subtitle{color:var(--muted)}
+
+    section{padding:64px 0}
+    .section-head{display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:22px}
+    .section-head h2{margin:0; font-size:clamp(1.6rem,4vw,2.1rem)}
+    .muted{color:var(--muted)}
+
+    .cards{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+    .card{background:var(--panel); border:1px solid var(--stroke); border-radius:16px; padding:18px; box-shadow:var(--shadow)}
+    .card h3{margin:6px 0 8px}
+    .badge{display:inline-flex; gap:.4rem; align-items:center; border-radius:999px; padding:.25rem .6rem; background:color-mix(in oklab, var(--brand) 20%, transparent)}
+
+    .specs{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+    .spec{background:var(--panel); border:1px solid var(--stroke); border-radius:14px; padding:14px; text-align:center}
+
+    .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .tile{aspect-ratio:4/3; border-radius:14px; background:
+      linear-gradient(180deg, color-mix(in oklab, var(--brand) 20%, transparent), transparent 60%),
+      radial-gradient(200px 200px at 70% 30%, color-mix(in oklab, var(--brand-2) 16%, transparent), transparent 70%),
+      color-mix(in oklab, var(--panel) 90%, transparent);
+      border:1px solid var(--stroke); overflow:hidden; position:relative; box-shadow:var(--shadow)}
+    .tile::after{content:"Labrador"; position:absolute; bottom:10px; left:12px; font-weight:700; font-size:.9rem; color:color-mix(in oklab, var(--text) 70%, transparent)}
+
+    details{background:var(--panel); border:1px solid var(--stroke); border-radius:14px; padding:14px}
+    summary{cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between}
+    summary::-webkit-details-marker{display:none}
+
+    form{display:grid; gap:10px}
+    .field{display:grid; gap:6px}
+    input, select, textarea{background:var(--bg); color:var(--text); border:1px solid var(--stroke); border-radius:12px; padding:11px 12px; outline:none}
+    input:focus, select:focus, textarea:focus{border-color:var(--brand-2); box-shadow:0 0 0 6px var(--ring)}
+
+    .tool{display:grid; gap:12px; background:var(--panel); border:1px solid var(--stroke); border-radius:14px; padding:16px}
+
+    footer{padding:28px 0; border-top:1px solid var(--stroke); color:var(--muted)}
+
+    @media (max-width: 980px){ .hero .grid{grid-template-columns:1fr} .cards{grid-template-columns:1fr 1fr} .gallery{grid-template-columns:1fr 1fr} .specs{grid-template-columns:1fr 1fr} nav ul{display:none} }
+    @media (max-width: 620px){ .cards{grid-template-columns:1fr} .gallery{grid-template-columns:1fr} }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="home"><span class="logo" aria-hidden="true"></span><span>Dogpedia</span></a>
+      <nav>
+        <ul>
+          <li><a href="#labs">Labradors</a></li>
+          <li><a href="#care">Care</a></li>
+          <li><a href="#training">Training</a></li>
+          <li><a href="#tools">Tools</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <button id="theme" class="btn outline" aria-label="Toggle theme">🌗</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="container grid">
+      <div>
+        <span class="kicker">Dogs • Friendly • Active</span>
+        <h1 class="title">All About Dogs — Spotlight on the <span style="background:linear-gradient(90deg,var(--brand),var(--brand-2)); -webkit-background-clip:text; background-clip:text; color:transparent">Labrador Retriever</span></h1>
+        <p class="subtitle">Learn what makes Labs the world’s favorite family dog: temperament, exercise needs, grooming, training, and health. Try the tools below—dog age calculator and a quick "Is a Lab right for me?" quiz.</p>
+        <div style="margin-top:1rem; display:flex; gap:.6rem; flex-wrap:wrap">
+          <a href="#labs" class="btn">Meet the Lab</a>
+          <a href="#adopt" class="btn outline">Adoption Tips</a>
+        </div>
+      </div>
+      <div class="card" aria-label="Hero figure">
+        <div style="aspect-ratio: 4/3; border-radius:14px; background:
+            radial-gradient(120px 120px at 75% 20%, #fff6, #0000),
+            conic-gradient(from 45deg, var(--brand-2), var(--brand), var(--brand-2));
+            display:grid; place-items:center; color:#fff; font-weight:800; font-size:1.2rem;">LABRADOR
+        </div>
+        <p class="muted" style="margin:.6rem 0 0">Illustrative placeholder. Swap with your Labrador photos later.</p>
+      </div>
+    </div>
+  </main>
+
+  <section id="labs">
+    <div class="container">
+      <div class="section-head">
+        <h2>Labrador Retriever Overview</h2>
+        <p class="muted">Affectionate • Energetic • Eager to please</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Temperament</h3>
+          <p>Gentle, friendly, and highly social. Labs love people, tolerate other pets well, and make excellent family companions. Their eagerness to please makes training rewarding.</p>
+        </article>
+        <article class="card">
+          <h3>Energy & Exercise</h3>
+          <p>High energy. Aim for 60–90 minutes of daily activity (walks, fetch, swimming). Without exercise, Labs can become bored and destructive.</p>
+        </article>
+        <article class="card">
+          <h3>Coat & Colors</h3>
+          <p>Short, dense double coat that sheds year‑round (heavier in spring/fall). Recognized colors: yellow, black, and chocolate.</p>
+        </article>
+        <article class="card">
+          <h3>Intelligence</h3>
+          <p>Very trainable working breed used for assistance, detection, and search‑and‑rescue. Food‑motivated—use treats wisely to avoid weight gain.</p>
+        </article>
+        <article class="card">
+          <h3>Health Snapshot</h3>
+          <p>Common concerns include hip/elbow dysplasia, obesity, ear infections, and certain eye conditions. Regular vet checks and weight control are essential.</p>
+        </article>
+        <article class="card">
+          <h3>Great For</h3>
+          <p>Active families, first‑time owners ready to train, homes with yards (or committed urban walkers), and people who enjoy outdoor time.</p>
+        </article>
+      </div>
+
+      <div style="margin-top:18px" class="specs">
+        <div class="spec"><strong>Size</strong><div class="muted">55–80 lb</div></div>
+        <div class="spec"><strong>Height</strong><div class="muted">21.5–24.5 in</div></div>
+        <div class="spec"><strong>Lifespan</strong><div class="muted">10–12 years</div></div>
+        <div class="spec"><strong>Shedding</strong><div class="muted">Medium → Heavy</div></div>
+      </div>
+
+      <div style="margin-top:22px">
+        <h3>Gallery</h3>
+        <div class="gallery">
+          <div class="tile" title="Yellow lab"></div>
+          <div class="tile" title="Black lab"></div>
+          <div class="tile" title="Chocolate lab"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="care">
+    <div class="container">
+      <div class="section-head">
+        <h2>Care Guide</h2>
+        <p class="muted">Food, grooming, exercise, and health</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Nutrition</h3>
+          <p>Feed a balanced, age‑appropriate diet and measure portions. Labs gain weight easily—track treats and use puzzle feeders to slow eating.</p>
+        </article>
+        <article class="card">
+          <h3>Grooming</h3>
+          <p>Weekly brushing; more during shedding seasons. Clean ears after swimming, trim nails every 3–4 weeks, brush teeth several times a week.</p>
+        </article>
+        <article class="card">
+          <h3>Health Care</h3>
+          <p>Annual vet checks, hip/elbow screening, eye exams, and weight monitoring. Ask your vet about joint supplements and preventive care.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="training">
+    <div class="container">
+      <div class="section-head">
+        <h2>Training & Socialization</h2>
+        <p class="muted">Positive reinforcement works best</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Essentials</h3>
+          <ul>
+            <li>Start with name recognition, sit, down, stay, recall.</li>
+            <li>Short, fun sessions; end on a win.</li>
+            <li>Reward calm behavior; manage jumping with “sit to greet”.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Social Skills</h3>
+          <ul>
+            <li>Expose to people, dogs, sounds, surfaces in a positive way.</li>
+            <li>Enroll in a puppy class for structure and practice.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Enrichment</h3>
+          <ul>
+            <li>Daily fetch, scent games, and chew time.</li>
+            <li>Rotate toys; use food puzzles for meals.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="tools">
+    <div class="container">
+      <div class="section-head">
+        <h2>Interactive Tools</h2>
+        <p class="muted">Try these quick helpers</p>
+      </div>
+      <div class="cards" style="grid-template-columns:1.1fr .9fr">
+        <div class="tool">
+          <h3>Dog → Human Age Calculator</h3>
+          <p class="muted">Approximation: 15 (year 1) + 9 (year 2) + 5 each year after.</p>
+          <div class="field">
+            <label for="dogAge">Dog age (years)</label>
+            <input id="dogAge" type="number" min="0" step="0.1" placeholder="e.g., 3.5" />
+          </div>
+          <button class="btn" id="calc">Calculate</button>
+          <p id="ageOut" class="muted" role="status" style="margin:.4rem 0 0"></p>
+        </div>
+        <div class="tool">
+          <h3>Is a Lab Right for Me?</h3>
+          <div class="field">
+            <label>Daily exercise you can give?</label>
+            <select id="q1"><option value="0">Less than 30 min</option><option value="1">30–60 min</option><option value="2">60+ min</option></select>
+          </div>
+          <div class="field">
+            <label>Shedding tolerance?</label>
+            <select id="q2"><option value="0">Low</option><option value="1">Medium</option><option value="2">High</option></select>
+          </div>
+          <div class="field">
+            <label>Training commitment?</label>
+            <select id="q3"><option value="0">Minimal</option><option value="1">Some</option><option value="2">Consistent</option></select>
+          </div>
+          <button class="btn" id="quizBtn">Check fit</button>
+          <p id="quizOut" class="muted" role="status" style="margin:.4rem 0 0"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="adopt">
+    <div class="container">
+      <div class="section-head">
+        <h2>Adoption & Responsible Ownership</h2>
+        <p class="muted">Checklist before bringing a Lab home</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <h3>Adoption Checklist</h3>
+          <ul>
+            <li>Meet the dog multiple times; ask about behavior and health.</li>
+            <li>Budget for food, insurance, vet, training, toys, and grooming.</li>
+            <li>Puppy‑proof your home; set up a crate and safe area.</li>
+            <li>Plan daily exercise and a feeding schedule.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Finding Reputable Sources</h3>
+          <p>Prefer shelters and breed rescues. If using a breeder, ensure health testing (hips, elbows, eyes), clean facilities, and contracts that protect the dog.</p>
+        </article>
+        <article class="card">
+          <h3>First Week Plan</h3>
+          <p>Keep routines simple, limit visitors, start gentle training, and schedule a vet check. Reward calm settling and crate time.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <h2>FAQ</h2>
+        <p class="muted">Quick answers about Labs</p>
+      </div>
+      <div class="cards" style="grid-template-columns:1fr">
+        <details>
+          <summary><strong>Are Labradors good with kids?</strong><span class="muted">(open)</span></summary>
+          <p class="muted">Yes—typically patient and gentle. Always supervise kids and teach respectful handling.</p>
+        </details>
+        <details>
+          <summary><strong>How much do Labs shed?</strong><span class="muted">(open)</span></summary>
+          <p class="muted">Quite a bit! Expect year‑round shedding and heavier seasonal “blowouts.” Weekly brushing helps.</p>
+        </details>
+        <details>
+          <summary><strong>Can Labs live in apartments?</strong><span class="muted">(open)</span></summary>
+          <p class="muted">Yes, if you commit to daily exercise (walks, play, mental enrichment). Many thrive with an active routine.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap">
+      <p>© <span id="year"></span> Dogpedia. Built with HTML, CSS, and JS.</p>
+      <a class="muted" href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script>
+    // Theme toggle with persistence
+    const root = document.documentElement; const KEY='dogpedia-theme';
+    function initTheme(){ const s=localStorage.getItem(KEY); const prefersLight = matchMedia('(prefers-color-scheme: light)').matches; root.setAttribute('data-theme', s || (prefersLight?'light':'dark')); }
+    initTheme();
+    document.getElementById('theme').addEventListener('click', ()=>{ const next = root.getAttribute('data-theme')==='light'?'dark':'light'; root.setAttribute('data-theme', next); localStorage.setItem(KEY,next); });
+
+    // Tools
+    const out = document.getElementById('ageOut');
+    document.getElementById('calc').addEventListener('click', ()=>{
+      const n = parseFloat(document.getElementById('dogAge').value);
+      if (isNaN(n) || n < 0) { out.textContent = 'Enter a valid non‑negative number.'; out.style.color = '#ef4444'; return; }
+      let human = 0; if (n <= 0) human = 0; else if (n <= 1) human = 15 * n; else if (n <= 2) human = 15 + 9*(n-1); else human = 24 + 5*(n-2);
+      out.style.color = 'var(--muted)'; out.textContent = `≈ ${human.toFixed(1)} human years`;
+    });
+
+    const quizOut = document.getElementById('quizOut');
+    document.getElementById('quizBtn').addEventListener('click', ()=>{
+      const s = Number(document.getElementById('q1').value) + Number(document.getElementById('q2').value) + Number(document.getElementById('q3').value);
+      let msg = '';
+      if (s >= 5) msg = 'Great fit! Your lifestyle matches a Labrador well.';
+      else if (s >= 3) msg = 'Possible fit. Be ready for daily exercise and training.';
+      else msg = 'Consider a lower‑energy, lower‑shedding breed—or adjust your routine.';
+      quizOut.textContent = msg;
+    });
+
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Respect reduced motion
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.style.scrollBehavior = 'auto';
+    }
+  </script>
+</body>
+</html>
